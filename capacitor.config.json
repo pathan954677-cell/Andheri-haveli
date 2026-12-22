@@ -1,0 +1,6 @@
+{
+  "appId": "com.cursedhouse.game",
+  "appName": "Andheri Haveli",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
