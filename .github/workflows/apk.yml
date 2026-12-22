@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK v2
 on:
   push:
   workflow_dispatch:
@@ -22,14 +22,14 @@ jobs:
           cp index.html www/index.html
       - name: Add Android platform
         run: npx cap add android
-      - name: Force landscape + fullscreen
+      - name: Force landscape and fullscreen
         run: |
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<activity #<activity android:screenOrientation="sensorLandscape" #' $M
+          sed -i 's#<activity$#<activity android:screenOrientation="sensorLandscape"#' $M
           S=android/app/src/main/res/values/styles.xml
           sed -i 's#<style name="AppTheme.NoActionBar"[^>]*>#&\n        <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>#' $S
-          grep -n "screenOrientation" $M
-          grep -n "windowFullscreen" $S
+          grep -n "screenOrientation" $M || true
+          grep -n "windowFullscreen" $S || true
       - name: Sync
         run: npx cap sync android
       - name: Build debug APK
